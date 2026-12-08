@@ -1,0 +1,40 @@
+{
+  "generated_at": "2026-12-08T17:35:00Z",
+  "project_root": "https://www.palazzi.com.br/simulador-de-escala-5x2/",
+  "languages": [
+    { "name": "JavaScript", "extensions": [".js (inline)"], "file_count": 4 },
+    { "name": "HTML", "extensions": [".html"], "file_count": 1 },
+    { "name": "CSS", "extensions": [".css"], "file_count": 1 }
+  ],
+  "primary_language": "JavaScript",
+  "frameworks": [
+    { "name": "WordPress (tema próprio)", "version": "7.1.4", "source": "wp-emoji-release.min.js?ver=7.1.4" }
+  ],
+  "package_manager": null,
+  "entry_points": [
+    { "path": "#pf-esc-btn-cob", "type": "ui_action" },
+    { "path": "#pf-esc-btn-custo", "type": "ui_action" },
+    { "path": "#pf-esc-btn-escala", "type": "ui_action" },
+    { "path": "#pf-esc-btn-prazos", "type": "ui_action" },
+    { "path": "#pf-quick", "type": "form_submit" }
+  ],
+  "config_files": [],
+  "ci_cd": [],
+  "database_hints": [],
+  "external_integrations": [
+    { "name": "Formspree", "type": "form_backend" },
+    { "name": "Google Analytics 4", "type": "analytics" },
+    { "name": "Jetpack Stats", "type": "analytics" },
+    { "name": "Google Fonts", "type": "fonts" }
+  ],
+  "test_framework": null,
+  "test_file_count": 0,
+  "modules": ["cobertura", "custo", "organizador", "cronograma", "contato", "conteudo"],
+  "total_files": 1,
+  "organization_suggestion": {
+    "granularity": "feature",
+    "rationale": "Não há pastas nem rotas: o legado é uma página única com quatro ferramentas independentes em abas, então cada ferramenta vira uma feature.",
+    "signals": [],
+    "features": ["cobertura", "custo", "organizador", "cronograma", "contato", "conteudo"]
+  }
+}

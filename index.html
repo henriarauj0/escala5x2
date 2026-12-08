@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulador de Escala 5x2 · Henrique Araujo Advogado</title>
+  <meta name="description" content="Simule o impacto da EC 141/2026 na sua empresa: cobertura da equipe em 5x2, custo da redução para 42 h e 40 h, sugestão de escala e prazos. Inclui convenções da construção civil de AC, RO, PB e RN.">
+  <meta name="theme-color" content="#2D4A3A">
+  <meta property="og:title" content="Simulador de Escala 5x2">
+  <meta property="og:description" content="Cobertura, custo, escala e prazos da transição para 42 h e 40 h semanais (EC 141/2026).">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/marca/selo-anel-verde.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="pular" href="#simulador">Ir para o simulador</a>
+
+  <header class="topo">
+    <div class="container">
+      <a class="marca" href="#" aria-label="Henrique Araujo Advogado, início">
+        <img src="assets/marca/logo-horizontal-verde.svg" alt="Henrique Araujo Advogado" width="139" height="46">
+      </a>
+      <nav aria-label="Seções">
+        <a href="#simulador">Simulador</a>
+        <a href="#o-que-muda">O que muda</a>
+        <a href="#perguntas">Perguntas</a>
+        <a class="botao pequeno" href="#enviar">Falar com o escritório</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="abertura">
+      <div class="container">
+        <div>
+          <p class="sobretitulo">EC 141/2026 · fim da escala 6x1</p>
+          <h1>Simule a escala 5x2 da sua empresa antes que as novas regras valham</h1>
+          <p class="lide">A Emenda Constitucional 141/2026 reduz a jornada para 42 horas semanais em 16/12/2026 e para 40 horas em 16/12/2027, com dois dias de repouso por semana e sem redução de salário. Use as ferramentas abaixo para medir o impacto na sua equipe e levar os números para a conversa com o escritório.</p>
+          <div class="acoes">
+            <a class="botao" href="#simulador">Começar a simulação</a>
+            <a class="botao secundario" href="#o-que-muda">Entender as regras</a>
+          </div>
+        </div>
+        <aside class="marcos-rapidos" aria-label="Datas principais">
+          <img class="selo" src="assets/marca/selo-anel-claro.svg" alt="" width="64" height="64">
+          <dl>
+            <div><dt>16/12/2026</dt><dd>Teto de 42 h semanais e 2 dias de repouso por semana.</dd></div>
+            <div><dt>16/12/2027</dt><dd>Teto de 40 h semanais e 8 h diárias.</dd></div>
+            <div><dt>Salário</dt><dd>Sem redução nominal, inclusive dos pisos (EC 141, art. 2º).</dd></div>
+          </dl>
+          <p class="contagem" id="contagem-abertura"></p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="secao clara" id="simulador" aria-labelledby="titulo-simulador">
+      <div class="container">
+        <h2 id="titulo-simulador">Simulador</h2>
+        <p class="intro">Os cálculos são feitos no seu navegador. Nenhum dado é enviado ou guardado pelo site. Os resultados são estimativas para orientar a decisão e não substituem a análise do caso concreto.</p>
+
+        <div class="abas" role="tablist" aria-label="Ferramentas do simulador">
+          <button role="tab" id="aba-cobertura" aria-controls="p-cobertura" aria-selected="true">1. Cobertura</button>
+          <button role="tab" id="aba-custo" aria-controls="p-custo" aria-selected="false" tabindex="-1">2. Custo</button>
+          <button role="tab" id="aba-escala" aria-controls="p-escala" aria-selected="false" tabindex="-1">3. Escala</button>
+          <button role="tab" id="aba-prazos" aria-controls="p-prazos" aria-selected="false" tabindex="-1">4. Prazos</button>
+          <button role="tab" id="aba-convencao" aria-controls="p-convencao" aria-selected="false" tabindex="-1">5. Construção civil</button>
+        </div>
+
+        <!-- 1. Cobertura -->
+        <div role="tabpanel" id="p-cobertura" aria-labelledby="aba-cobertura" tabindex="0">
+          <div class="painel">
+            <form class="cartao" id="form-cobertura" novalidate>
+              <h3>Sua operação hoje</h3>
+              <div class="linha2">
+                <div class="campo">
+                  <label for="cob-n">Empregados CLT</label>
+                  <input type="number" id="cob-n" min="1" max="500" step="1" value="8" required>
+                </div>
+                <div class="campo">
+                  <label for="cob-pico">Pessoas no pico</label>
+                  <input type="number" id="cob-pico" min="1" max="500" step="1" value="3" required>
+                  <span class="ajuda">Quantas precisam estar presentes ao mesmo tempo.</span>
+                </div>
+              </div>
+              <div class="campo">
+                <label for="cob-dias">Dias de funcionamento por semana</label>
+                <select id="cob-dias">
+                  <option value="5">5 dias</option>
+                  <option value="6" selected>6 dias</option>
+                  <option value="7">7 dias</option>
+                  <option value="4">4 dias</option>
+                  <option value="3">3 dias</option>
+                  <option value="2">2 dias</option>
+                  <option value="1">1 dia</option>
+                </select>
+              </div>
+              <div class="linha2">
+                <div class="campo">
+                  <label for="cob-abre">Abre às</label>
+                  <input type="time" id="cob-abre" value="08:00" required>
+                </div>
+                <div class="campo">
+                  <label for="cob-fecha">Fecha às</label>
+                  <input type="time" id="cob-fecha" value="18:00" required>
+                </div>
+              </div>
+              <div class="campo">
+                <label for="cob-escala">Escala atual</label>
+                <select id="cob-escala">
+                  <option value="6x1">6x1</option>
+                  <option value="5x2">5x2</option>
+                  <option value="12x36">12x36</option>
+                  <option value="turnos">Turnos de revezamento</option>
+                  <option value="nsei">Não sei</option>
+                </select>
+              </div>
+              <fieldset class="campo">
+                <legend>Fase da transição</legend>
+                <div class="opcoes">
+                  <label><input type="radio" name="cob-fase" value="42" checked> 42 h (a partir de 16/12/2026)</label>
+                  <label><input type="radio" name="cob-fase" value="40"> 40 h (a partir de 16/12/2027)</label>
+                </div>
+              </fieldset>
+              <button class="botao" type="submit">Calcular cobertura</button>
+            </form>
+            <div id="r-cobertura" aria-live="polite">
+              <div class="vazio">Preencha os dados e calcule para ver se a equipe sustenta o funcionamento em 5x2.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Custo -->
+        <div role="tabpanel" id="p-custo" aria-labelledby="aba-custo" tabindex="0" hidden>
+          <div class="painel">
+            <form class="cartao" id="form-custo" novalidate>
+              <h3>Folha e jornada</h3>
+              <div class="linha2">
+                <div class="campo">
+                  <label for="cus-n">Empregados afetados</label>
+                  <input type="number" id="cus-n" min="1" max="10000" step="1" value="40" required>
+                </div>
+                <div class="campo">
+                  <label for="cus-sal">Salário médio (R$)</label>
+                  <input type="text" id="cus-sal" inputmode="decimal" value="2.000,00" required>
+                </div>
+              </div>
+              <div class="linha2">
+                <div class="campo">
+                  <label for="cus-jor">Jornada semanal atual (h)</label>
+                  <input type="text" id="cus-jor" inputmode="decimal" value="44" required>
+                </div>
+                <div class="campo">
+                  <label for="cus-ext">Adicional de hora extra (%)</label>
+                  <input type="text" id="cus-ext" inputmode="decimal" value="50" required>
+                  <span class="ajuda">Mínimo legal de 50%; a convenção pode fixar mais.</span>
+                </div>
+              </div>
+              <div class="linha2">
+                <div class="campo">
+                  <label for="cus-enc">Encargos sobre a folha (%)</label>
+                  <input type="text" id="cus-enc" inputmode="decimal" value="70" required>
+                  <span class="ajuda">Estimativa de INSS, FGTS, férias, 13º e outros.</span>
+                </div>
+                <div class="campo">
+                  <label for="cus-extras">Horas extras já feitas por dia</label>
+                  <input type="text" id="cus-extras" inputmode="decimal" value="0">
+                  <span class="ajuda">Média atual, para checar o limite de 2 h.</span>
+                </div>
+              </div>
+              <p class="nota" id="cus-origem" hidden></p>
+              <button class="botao" type="submit">Calcular custo</button>
+            </form>
+            <div id="r-custo" aria-live="polite">
+              <div class="vazio">Compare o custo de cobrir as horas reduzidas com horas extras ou com novas contratações.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Escala -->
+        <div role="tabpanel" id="p-escala" aria-labelledby="aba-escala" tabindex="0" hidden>
+          <div class="painel">
+            <form class="cartao" id="form-escala" novalidate>
+              <h3>Monte a escala</h3>
+              <div class="campo">
+                <label for="esc-n">Pessoas disponíveis</label>
+                <input type="number" id="esc-n" min="1" max="500" step="1" value="6" required>
+              </div>
+              <div class="campo">
+                <label for="esc-nomes">Nomes (opcional, um por linha)</label>
+                <textarea id="esc-nomes" maxlength="20000"></textarea>
+              </div>
+              <fieldset class="campo">
+                <legend>Cobertura mínima</legend>
+                <div class="opcoes">
+                  <label><input type="radio" name="esc-modo" value="dia" checked> Por dia</label>
+                  <label><input type="radio" name="esc-modo" value="turnos"> Por turno</label>
+                </div>
+              </fieldset>
+              <div class="linha2">
+                <div class="campo">
+                  <label for="esc-abre">Abre às</label>
+                  <input type="time" id="esc-abre" value="08:00">
+                </div>
+                <div class="campo">
+                  <label for="esc-fecha">Fecha às</label>
+                  <input type="time" id="esc-fecha" value="17:00">
+                </div>
+              </div>
+              <div>
+                <div class="campo">
+                  <label for="esc-jornada">Jornada diária</label>
+                  <select id="esc-jornada">
+                    <option value="8.4">8h24 (fase de 42 h)</option>
+                    <option value="8">8h (fase de 40 h)</option>
+                  </select>
+                </div>
+                <div class="campo">
+                  <label for="esc-semanas">Período</label>
+                  <select id="esc-semanas">
+                    <option value="1">1 semana</option>
+                    <option value="3">3 semanas (rodízio de domingos)</option>
+                  </select>
+                </div>
+              </div>
+              <table class="dias">
+                <caption class="visualmente-oculto">Dias de funcionamento e mínimo de pessoas</caption>
+                <thead><tr><th scope="col">Dia</th><th scope="col">Abre</th><th scope="col">Mínimo</th></tr></thead>
+                <tbody id="esc-dias"></tbody>
+              </table>
+              <p class="campo erro" id="esc-erro" role="alert"></p>
+              <button class="botao" type="submit">Gerar escala</button>
+            </form>
+            <div id="r-escala" aria-live="polite">
+              <div class="vazio">A escala sugerida aparece aqui, com no máximo 5 dias de trabalho por pessoa na semana.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Prazos -->
+        <div role="tabpanel" id="p-prazos" aria-labelledby="aba-prazos" tabindex="0" hidden>
+          <div class="painel">
+            <div class="cartao">
+              <h3>Linha do tempo</h3>
+              <p>Datas contadas da publicação da EC 141/2026 em 16/10/2026. Os marcos identificados como "fonte secundária" vêm da liminar do STF noticiada em 12/11/2026 (ADIs 8041 e 8042), ainda pendente de julgamento no Plenário.</p>
+              <p class="nota">Regras especiais: contratos com a Administração Pública têm prazo próprio de aditivo (art. 9º); MEI, microempresas e empresas de pequeno porte aguardam lei complementar (art. 5º); empregado com diploma de nível superior e remuneração de pelo menos 2,5 vezes o teto do INSS fica fora do controle de jornada, mantidos os 2 repousos (art. 8º).</p>
+            </div>
+            <div class="cartao">
+              <ol class="linha-tempo" id="r-prazos"></ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Construção civil -->
+        <div role="tabpanel" id="p-convencao" aria-labelledby="aba-convencao" tabindex="0" hidden>
+          <div class="painel">
+            <form class="cartao" id="form-convencao" novalidate>
+              <h3>Convenção coletiva</h3>
+              <p>Predefinições das convenções da construção civil. As cláusulas sobre jornada incompatíveis com a EC 141 perdem efeito em 16/12/2026 (art. 3º); pisos e demais cláusulas continuam valendo até o fim da vigência.</p>
+              <div class="campo">
+                <label for="cct-uf">Estado</label>
+                <select id="cct-uf"></select>
+              </div>
+              <div class="campo">
+                <label for="cct-piso">Função para o cálculo de custo</label>
+                <select id="cct-piso"></select>
+              </div>
+              <button class="botao" type="submit">Usar no cálculo de custo</button>
+            </form>
+            <div id="r-convencao" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" id="enviar" aria-labelledby="titulo-enviar">
+      <div class="container">
+        <div class="envio">
+          <div>
+            <h2 id="titulo-enviar">Leve a simulação para o escritório</h2>
+            <p>O resumo ao lado reúne os resultados das ferramentas que você usou. Ao clicar no botão, o WhatsApp abre com o texto pronto; você revisa e decide se envia. O site não guarda nenhuma informação.</p>
+            <div class="acoes-resultado">
+              <a class="botao" id="btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer" hidden>Enviar pelo WhatsApp</a>
+              <button class="botao secundario" type="button" id="btn-copiar">Copiar resumo</button>
+            </div>
+            <p class="status" id="status-copia" role="status"></p>
+          </div>
+          <div class="cartao">
+            <h3>Resumo</h3>
+            <pre class="previa" id="previa-mensagem"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao clara" id="o-que-muda" aria-labelledby="titulo-muda">
+      <div class="container">
+        <h2 id="titulo-muda">O que muda com a EC 141/2026</h2>
+        <p class="intro">Trechos transcritos da <a href="https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm" target="_blank" rel="noopener">EC 141/2026 no Planalto</a> e da <a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm" target="_blank" rel="noopener">CLT compilada</a>, com a explicação de cada um.</p>
+        <div class="colunas">
+          <article class="cartao">
+            <h3>Jornada: 8 h por dia e 40 h por semana</h3>
+            <blockquote>"duração do trabalho normal não superior a 8 (oito) horas diárias e 40 (quarenta) horas semanais, facultada a compensação de horários e a redução da jornada, mediante acordo ou convenção coletiva de trabalho" (CF, art. 7º, XIII)</blockquote>
+            <p>O limite semanal cai de 44 h para 40 h. A compensação de horários continua possível, mas depende de acordo ou convenção coletiva.</p>
+          </article>
+          <article class="cartao">
+            <h3>Transição em duas etapas</h3>
+            <blockquote>"I - 2 (dois) meses após a publicação desta Emenda Constitucional, a duração do trabalho normal não excederá a 42 (quarenta e duas) horas semanais; II - 1 (um) ano após o decurso do prazo de que trata o inciso I deste artigo, a duração do trabalho normal não excederá a 40 (quarenta) horas semanais." (EC 141, art. 6º)</blockquote>
+            <p>Com a publicação em 16/10/2026, o teto é de 42 h a partir de 16/12/2026 e de 40 h a partir de 16/12/2027. Na fase de 42 h, a norma coletiva pode ampliar a jornada diária (art. 7º da EC).</p>
+          </article>
+          <article class="cartao">
+            <h3>Dois dias de repouso</h3>
+            <blockquote>"repouso semanal remunerado de 2 (dois) dias, um dos quais preferencialmente aos domingos" (CF, art. 7º, XV)</blockquote>
+            <p>A escala 6x1 deixa de ser a regra. Por exceção, a norma coletiva pode prever regime que garanta "na média, 2 (dois) dias de repouso semanal remunerado dentro do mês-calendário, garantido o gozo de pelo menos 1 (um) dos dias dentro do período máximo de 1 (uma) semana de trabalho" (art. 7º, § 2º).</p>
+          </article>
+          <article class="cartao">
+            <h3>Sem redução de salário</h3>
+            <p>A redução vale para os contratos em vigor "sem qualquer redução salarial nominal, proporcional ou de qualquer outra espécie" (EC 141, art. 2º), inclusive dos pisos. Na prática, o valor da hora sobe: o divisor mensal passa de 220 para 210 e depois para 200, conforme a regulamentação noticiada pelo governo federal.</p>
+          </article>
+          <article class="cartao">
+            <h3>Convenções e acordos coletivos</h3>
+            <p>Depois de 2 meses da publicação, "ficarão sem efeito as cláusulas de convenções e acordos coletivos de trabalho sobre duração do trabalho e do repouso semanal remunerado incompatíveis" (EC 141, art. 3º). Cláusulas de 44 h, de compensação do sábado e tabelas de hora com divisor 220 precisam ser renegociadas.</p>
+          </article>
+          <article class="cartao">
+            <h3>Hora extra não é atalho</h3>
+            <p>A CLT limita as horas extras a um número "não excedente de duas" por dia e determina que a hora extra seja "pelo menos, 50% (cinquenta por cento) superior à da hora normal" (art. 59, caput e § 1º). Usar horas extras de forma permanente para recompor a jornada reduzida pode ser questionado como descumprimento da emenda.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" id="perguntas" aria-labelledby="titulo-perguntas">
+      <div class="container">
+        <h2 id="titulo-perguntas">Perguntas frequentes</h2>
+        <details>
+          <summary>Os dois dias de folga precisam ser sábado e domingo?</summary>
+          <p>Não. A Constituição exige dois dias de repouso por semana, um deles preferencialmente no domingo. Empresas que abrem aos domingos podem fazer rodízio, e o organizador do simulador sugere uma escala de 3 semanas em que cada pessoa tem ao menos um domingo livre, quando a cobertura permite.</p>
+        </details>
+        <details>
+          <summary>Posso pagar horas extras em vez de contratar?</summary>
+          <p>Dentro do limite de 2 horas extras por dia e com o adicional mínimo de 50% (ou o da convenção). O simulador compara os dois custos, mas a hora extra habitual para repor a jornada reduzida tem risco jurídico e deve ser avaliada com o escritório.</p>
+        </details>
+        <details>
+          <summary>E a jornada de 8h24 em cinco dias?</summary>
+          <p>42 horas em 5 dias dão 8h24 por dia, acima das 8 horas diárias da Constituição. A EC 141 permite que a norma coletiva amplie a jornada diária durante a fase de 42 h. Segundo noticiado, uma liminar do STF de 12/11/2026 admitiu as 8h24 sem norma coletiva até 15/12/2027, mas a decisão ainda depende do Plenário.</p>
+        </details>
+        <details>
+          <summary>Minha empresa já trabalha 40 horas. Muda alguma coisa?</summary>
+          <p>Não há nova redução de horas para quem já cumpre 40 horas ou menos (art. 4º da EC), mas os dois dias de repouso semanal valem para todos.</p>
+        </details>
+        <details>
+          <summary>Sou microempresa. Preciso me adequar agora?</summary>
+          <p>A EC 141 remete a lei complementar o tratamento de MEI, microempresas e empresas de pequeno porte (art. 5º). Até lá, a orientação prudente é planejar a adequação junto com as demais empresas e acompanhar a regulamentação.</p>
+        </details>
+        <details>
+          <summary>Como fica a construção civil?</summary>
+          <p>As convenções de AC, RO, PB e RN preveem 44 horas semanais e distribuições como 9 horas de segunda a quinta. Essas cláusulas perdem efeito em 16/12/2026. Pisos, adicionais e benefícios continuam até o fim de cada vigência. A aba "Construção civil" mostra o novo valor da hora de cada piso.</p>
+        </details>
+        <details>
+          <summary>O site guarda os dados que eu digito?</summary>
+          <p>Não. Todos os cálculos acontecem no seu navegador e nada é enviado a servidor. O resumo só sai do seu aparelho se você mesmo clicar para enviá-lo pelo WhatsApp.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <div>
+        <img src="assets/marca/logo-horizontal-claro.svg" alt="Henrique Araujo Advogado" width="193" height="64">
+        <p id="rodape-oab"></p>
+      </div>
+      <div>
+        <p>Este simulador foi preparado para clientes e empresas que precisam se adequar à EC 141/2026. Os números são estimativas com base nas informações digitadas e nas normas citadas.</p>
+        <p>Conteúdo jurídico revisado em <span id="rodape-revisao"></span>. Regras sujeitas a alterações por decisões do STF e por regulamentação posterior.</p>
+      </div>
+      <p class="aviso">Simulação educativa. Não constitui parecer jurídico e não substitui a análise individual do caso por advogado.</p>
+    </div>
+  </footer>
+</body>
+</html>

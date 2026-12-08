@@ -1,0 +1,190 @@
+{
+  "version": "1.3.7",
+  "project": "escala5x2",
+  "user_name": "Henrique Araújo",
+  "chat_language": "pt-br",
+  "doc_language": "Português",
+  "answer_mode": "chat",
+  "doc_level": "essencial",
+  "output_folder": "_reversa_sdd",
+  "forward_folder": "_reversa_forward",
+  "phase": "concluido",
+  "completed": [
+    "reconhecimento",
+    "escavacao",
+    "interpretacao",
+    "geracao",
+    "revisao"
+  ],
+  "pending": [],
+  "legacy_source": {
+    "type": "remote_web_page",
+    "url": "https://www.palazzi.com.br/simulador-de-escala-5x2/#simulador",
+    "captured_at": "2026-12-08T17:31:00Z",
+    "capture_note": "Página capturada com navegador sem interface. O HTML e os scripts de terceiros não são versionados neste repositório; as specs descrevem apenas comportamento e fórmulas."
+  },
+  "product_decisions": {
+    "brand": "henrique araujo advogado",
+    "brand_assets": [
+      "logo-horizontal-verde.svg",
+      "logo-horizontal-claro.svg",
+      "wordmark-verde.svg",
+      "wordmark-claro.svg",
+      "selo-anel-verde.svg"
+    ],
+    "palette": {
+      "verde": "#2D4A3A",
+      "creme": "#F4EFE6",
+      "marrom": "#3B2A20"
+    },
+    "contact_channel": "whatsapp",
+    "scope_extra": "predefinições de convenções coletivas da construção civil (AC, RO, PB, RN)",
+    "deploy_target": "vercel (site estático)",
+    "whatsapp_number": ""
+  },
+  "checkpoints": {
+    "scout": {
+      "completed_at": "2026-12-08T17:35:00Z",
+      "files": [
+        "_reversa_sdd/inventory.md",
+        "_reversa_sdd/dependencies.md",
+        ".reversa/context/surface.json"
+      ]
+    },
+    "archaeologist": {
+      "completed_at": "2026-12-08T17:50:00Z",
+      "modules_analyzed": [
+        "cobertura",
+        "custo",
+        "organizador",
+        "cronograma",
+        "contato",
+        "conteudo"
+      ],
+      "modules_pending": [],
+      "files": [
+        "_reversa_sdd/code-analysis.md",
+        ".reversa/context/modules.json"
+      ]
+    },
+    "detective": {
+      "completed_at": "2026-12-08T17:58:00Z",
+      "files": [
+        "_reversa_sdd/domain.md"
+      ]
+    },
+    "architect": {
+      "completed_at": "2026-12-08T18:02:00Z",
+      "files": [
+        "_reversa_sdd/architecture.md",
+        "_reversa_sdd/c4-context.md"
+      ]
+    },
+    "writer": {
+      "completed_at": "2026-12-08T18:20:00Z",
+      "units": [
+        "cobertura",
+        "custo",
+        "organizador",
+        "cronograma",
+        "convencoes",
+        "contato",
+        "conteudo"
+      ],
+      "files": [
+        "_reversa_sdd/cobertura/requirements.md",
+        "_reversa_sdd/cobertura/design.md",
+        "_reversa_sdd/cobertura/tasks.md",
+        "_reversa_sdd/custo/requirements.md",
+        "_reversa_sdd/custo/design.md",
+        "_reversa_sdd/custo/tasks.md",
+        "_reversa_sdd/organizador/requirements.md",
+        "_reversa_sdd/organizador/design.md",
+        "_reversa_sdd/organizador/tasks.md",
+        "_reversa_sdd/cronograma/requirements.md",
+        "_reversa_sdd/cronograma/design.md",
+        "_reversa_sdd/cronograma/tasks.md",
+        "_reversa_sdd/convencoes/requirements.md",
+        "_reversa_sdd/convencoes/design.md",
+        "_reversa_sdd/convencoes/tasks.md",
+        "_reversa_sdd/contato/requirements.md",
+        "_reversa_sdd/contato/design.md",
+        "_reversa_sdd/contato/tasks.md",
+        "_reversa_sdd/conteudo/requirements.md",
+        "_reversa_sdd/conteudo/design.md",
+        "_reversa_sdd/conteudo/tasks.md"
+      ]
+    },
+    "reviewer": {
+      "completed_at": "2026-12-08T18:28:00Z",
+      "files": [
+        "_reversa_sdd/confidence-report.md",
+        "_reversa_sdd/questions.md",
+        "_reversa_sdd/gaps.md"
+      ],
+      "open_questions": 3
+    }
+  },
+  "engines": [
+    "claude-code"
+  ],
+  "agents": [
+    "reversa",
+    "reversa-scout",
+    "reversa-archaeologist",
+    "reversa-detective",
+    "reversa-architect",
+    "reversa-writer",
+    "reversa-reviewer"
+  ],
+  "created_files": [
+    ".reversa/version",
+    ".reversa/state.json",
+    ".reversa/plan.md",
+    "_reversa_sdd/inventory.md",
+    "_reversa_sdd/dependencies.md",
+    ".reversa/context/surface.json",
+    ".reversa/config.toml",
+    "_reversa_sdd/code-analysis.md",
+    ".reversa/context/modules.json",
+    "_reversa_sdd/domain.md",
+    "_reversa_sdd/architecture.md",
+    "_reversa_sdd/c4-context.md",
+    "_reversa_sdd/cobertura/requirements.md",
+    "_reversa_sdd/cobertura/design.md",
+    "_reversa_sdd/cobertura/tasks.md",
+    "_reversa_sdd/custo/requirements.md",
+    "_reversa_sdd/custo/design.md",
+    "_reversa_sdd/custo/tasks.md",
+    "_reversa_sdd/organizador/requirements.md",
+    "_reversa_sdd/organizador/design.md",
+    "_reversa_sdd/organizador/tasks.md",
+    "_reversa_sdd/cronograma/requirements.md",
+    "_reversa_sdd/cronograma/design.md",
+    "_reversa_sdd/cronograma/tasks.md",
+    "_reversa_sdd/convencoes/requirements.md",
+    "_reversa_sdd/convencoes/design.md",
+    "_reversa_sdd/convencoes/tasks.md",
+    "_reversa_sdd/contato/requirements.md",
+    "_reversa_sdd/contato/design.md",
+    "_reversa_sdd/contato/tasks.md",
+    "_reversa_sdd/conteudo/requirements.md",
+    "_reversa_sdd/conteudo/design.md",
+    "_reversa_sdd/conteudo/tasks.md",
+    "_reversa_sdd/confidence-report.md",
+    "_reversa_sdd/questions.md",
+    "_reversa_sdd/gaps.md"
+  ],
+  "redator_progress": {
+    "done": [
+      "cobertura",
+      "custo",
+      "organizador",
+      "cronograma",
+      "convencoes",
+      "contato",
+      "conteudo"
+    ],
+    "pending": []
+  }
+}

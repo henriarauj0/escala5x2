@@ -1,0 +1,14 @@
+{
+  "name": "simulador-escala-5x2",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simulador de escala 5x2 e da redução de jornada (EC 141/2026). Site estático, sem dependências.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "dev": "npx --yes serve -l 3000 ."
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

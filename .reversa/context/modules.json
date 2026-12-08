@@ -1,0 +1,129 @@
+{
+  "generated_at": "2026-12-08T17:50:00Z",
+  "modules": [
+    {
+      "name": "cobertura",
+      "path": "#pf-esc-p-cobertura",
+      "purpose": "Estimar se a equipe atual sustenta o funcionamento em 5x2",
+      "functions": [
+        { "name": "calcularCobertura", "params": ["n", "pico", "dias", "abre", "fecha", "escalaAtual"], "returns": "ResultadoCobertura", "confidence": "confirmed" }
+      ],
+      "entities": [
+        { "name": "CenarioCobertura", "fields": [
+          { "name": "n", "type": "int 1..500", "required": true },
+          { "name": "pico", "type": "int 1..500", "required": true },
+          { "name": "dias", "type": "int 1..7", "required": true },
+          { "name": "abre", "type": "HH:MM", "required": true },
+          { "name": "fecha", "type": "HH:MM", "required": true },
+          { "name": "escalaAtual", "type": "6x1|5x2|12x36|turnos|nsei", "required": true }
+        ], "confidence": "confirmed" }
+      ],
+      "business_rules": [
+        { "description": "Turnos por dia = max(1, teto(horas de funcionamento / 8))", "location": "cobertura", "confidence": "confirmed" },
+        { "description": "Capacidade em 5x2 = funcionários × 5 turnos", "location": "cobertura", "confidence": "confirmed" },
+        { "description": "Impacto Moderado quando a folga é menor que 15% da necessidade", "location": "cobertura", "confidence": "confirmed" }
+      ],
+      "dependencies": ["custo", "organizador"],
+      "algorithms": ["dimensionamento por turnos de 8 h"],
+      "complexity": "low"
+    },
+    {
+      "name": "custo",
+      "path": "#pf-esc-p-custo",
+      "purpose": "Comparar custo de horas extras e de contratação nas fases de 42 h e 40 h",
+      "functions": [
+        { "name": "calcularCusto", "params": ["n", "salario", "jornadaAtual", "adicionalExtra", "encargos"], "returns": "ResultadoFase[2]", "confidence": "confirmed" }
+      ],
+      "entities": [
+        { "name": "CenarioCusto", "fields": [
+          { "name": "n", "type": "int 1..10000", "required": true },
+          { "name": "salario", "type": "decimal > 0", "required": true },
+          { "name": "jornadaAtual", "type": "decimal 0<x<=44", "required": true },
+          { "name": "adicionalExtra", "type": "decimal >= 0", "required": true },
+          { "name": "encargos", "type": "decimal >= 0", "required": true }
+        ], "confidence": "confirmed" }
+      ],
+      "business_rules": [
+        { "description": "Divisor mensal = jornada semanal × 5 (220, 210, 200)", "location": "custo", "confidence": "confirmed" },
+        { "description": "Contratações = teto(n × redução / jornada da fase)", "location": "custo", "confidence": "confirmed" },
+        { "description": "Sem redução obrigatória quando a jornada atual já é menor ou igual ao alvo", "location": "custo", "confidence": "confirmed" }
+      ],
+      "dependencies": [],
+      "algorithms": ["comparação de cenários de custo"],
+      "complexity": "low"
+    },
+    {
+      "name": "organizador",
+      "path": "#pf-esc-p-escala",
+      "purpose": "Montar grade semanal 5x2 que atende a cobertura mínima por dia ou por turno",
+      "functions": [
+        { "name": "montarGrupo", "params": ["total", "diasAbertos", "minimos"], "returns": "{linhas, cobertura}", "confidence": "confirmed" },
+        { "name": "tamanhoMinimo", "params": ["diasAbertos", "minimos"], "returns": "int", "confidence": "confirmed" },
+        { "name": "gerarTurnos", "params": ["abre", "fecha", "jornada"], "returns": "Turno[]", "confidence": "confirmed" },
+        { "name": "exportarCSV", "params": ["escala"], "returns": "string", "confidence": "confirmed" }
+      ],
+      "entities": [
+        { "name": "CenarioEscala", "fields": [
+          { "name": "n", "type": "int 1..500", "required": true },
+          { "name": "nomes", "type": "string[]", "required": false },
+          { "name": "modo", "type": "dia|turnos", "required": true },
+          { "name": "jornadaDiaria", "type": "8|8.4", "required": false },
+          { "name": "dias", "type": "{aberto:bool, minimo:int}[7]", "required": true }
+        ], "confidence": "confirmed" }
+      ],
+      "business_rules": [
+        { "description": "Cada pessoa trabalha no máximo 5 dias (2 dias de repouso)", "location": "organizador", "confidence": "confirmed" },
+        { "description": "Prioriza os dias com maior falta de cobertura; empates em rodízio", "location": "organizador", "confidence": "confirmed" },
+        { "description": "Turnos fixos por pessoa, sobrepostos quando o horário excede a jornada", "location": "organizador", "confidence": "confirmed" }
+      ],
+      "dependencies": [],
+      "algorithms": ["alocação gulosa de dias de trabalho (ótima na prática para cobertura por dia)"],
+      "complexity": "medium"
+    },
+    {
+      "name": "cronograma",
+      "path": "#pf-esc-p-prazos",
+      "purpose": "Calcular as datas da transição a partir da publicação da EC 141/2026",
+      "functions": [
+        { "name": "somarMeses", "params": ["data", "meses"], "returns": "Date", "confidence": "confirmed" },
+        { "name": "gerarMarcos", "params": ["publicacao", "hoje"], "returns": "Marco[]", "confidence": "confirmed" }
+      ],
+      "entities": [
+        { "name": "Marco", "fields": [
+          { "name": "data", "type": "Date", "required": true },
+          { "name": "titulo", "type": "string", "required": true },
+          { "name": "texto", "type": "string", "required": true }
+        ], "confidence": "confirmed" }
+      ],
+      "business_rules": [
+        { "description": "42 h e 5x2 dois meses após a publicação; 40 h doze meses depois", "location": "cronograma", "confidence": "confirmed" },
+        { "description": "Aditivos com a Administração Pública em até 12 meses da publicação", "location": "cronograma", "confidence": "confirmed" }
+      ],
+      "dependencies": [],
+      "algorithms": [],
+      "complexity": "low"
+    },
+    {
+      "name": "contato",
+      "path": "#pf-quick",
+      "purpose": "Captar contato do interessado com o diagnóstico da simulação",
+      "functions": [ { "name": "enviarLead", "params": ["formulario", "diagnostico"], "returns": "void", "confidence": "confirmed" } ],
+      "entities": [],
+      "business_rules": [ { "description": "Exige consentimento LGPD antes do envio", "location": "contato", "confidence": "confirmed" } ],
+      "dependencies": ["cobertura", "custo", "organizador", "cronograma"],
+      "algorithms": [],
+      "complexity": "low"
+    },
+    {
+      "name": "conteudo",
+      "path": "#o-que-muda",
+      "purpose": "Orientação, perguntas frequentes e avisos",
+      "functions": [],
+      "entities": [],
+      "business_rules": [],
+      "dependencies": [],
+      "algorithms": [],
+      "complexity": "low"
+    }
+  ]
+}
