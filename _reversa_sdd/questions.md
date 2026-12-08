@@ -6,7 +6,7 @@
 **Unit:** contato
 **Pergunta:** Qual é o número de WhatsApp do escritório (com DDD)?
 **Padrão enquanto não houver resposta:** botão de WhatsApp oculto; só o botão "copiar resumo" aparece.
-**Resposta:**
+**Resposta:** (68) 99233-9449, informado pelo usuário em 08/12/2026 e gravado em `js/config.js`.
 
 ## Pergunta 2
 **Unit:** convencoes
@@ -18,4 +18,4 @@
 **Unit:** domínio (transversal)
 **Pergunta:** A liminar do STF de 12/11/2026 nas ADIs 8041 e 8042 foi referendada, alterada ou revogada pelo Plenário?
 **Padrão enquanto não houver resposta:** marcos e avisos da liminar exibidos como "fonte secundária, pendente de julgamento".
-**Resposta:**
+**Resposta:** O Plenário ainda não se manifestou (informação do usuário em 08/12/2026). Os avisos de "pendente de julgamento" permanecem corretos; revisar quando houver decisão.

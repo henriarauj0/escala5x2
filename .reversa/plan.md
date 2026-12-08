@@ -41,7 +41,7 @@
 ## Fase 5: Revisão ✅
 
 - [x] ✅ **Revisor** — Revisão cruzada das specs e relatório de confiança
-- [ ] **Revisor** — Resolução de lacunas com o usuário (3 perguntas em `_reversa_sdd/questions.md`)
+- [x] ✅ **Revisor** — Resolução de lacunas com o usuário (3 perguntas respondidas em `_reversa_sdd/questions.md`)
 
 ---
 

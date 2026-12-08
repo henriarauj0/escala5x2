@@ -37,9 +37,6 @@
 
 ## Lacunas Pendentes 🔴
 
-### contato
-- **Número de WhatsApp do escritório** — não informado. Ver `questions.md#pergunta-1`.
-
 ### transversal (domínio)
 - **Situação da liminar do STF (ADIs 8041 e 8042)** e texto oficial do Decreto 13.173/2026 — lidos em fonte secundária. Ver `questions.md#pergunta-3`.
 
@@ -55,4 +52,5 @@
 |----|------|-----------|-----------|
 | 🟢 | 🟢 (corrigida) | Limite de 2 h extras por dia | `custo/requirements.md`, regra das horas extras |
 | — | 🟡 | Prazo de aditivos encurtado pela liminar | `cronograma/requirements.md` |
+| 🔴 | 🟢 | Número de WhatsApp do escritório | resposta do usuário, `js/config.js` |
 | 🔴 | 🟡 | Pisos da PB em 2026 | Decreto 12.797/2025 (salário mínimo de R$ 1.621,00) aplicado pela cláusula 3ª, parágrafo único |

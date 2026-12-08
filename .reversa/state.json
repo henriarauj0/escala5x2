@@ -40,7 +40,8 @@
     "contact_channel": "whatsapp",
     "scope_extra": "predefinições de convenções coletivas da construção civil (AC, RO, PB, RN)",
     "deploy_target": "vercel (site estático)",
-    "whatsapp_number": ""
+    "whatsapp_number": "5568992339449",
+    "oab": "OAB/AC 6.729"
   },
   "checkpoints": {
     "scout": {
@@ -122,7 +123,12 @@
         "_reversa_sdd/questions.md",
         "_reversa_sdd/gaps.md"
       ],
-      "open_questions": 3
+      "open_questions": 0,
+      "answers": {
+        "whatsapp": "(68) 99233-9449",
+        "pisos_pb": "calculados pelo índice do salário mínimo de 2026",
+        "liminar_stf": "Plenário sem manifestação em 2026-12-08"
+      }
     }
   },
   "engines": [

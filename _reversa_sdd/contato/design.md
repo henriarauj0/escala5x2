@@ -24,4 +24,4 @@
 | Sem coleta de dados, sem aviso de cookies | `architecture.md` | 🟢 |
 
 ## Riscos e Lacunas
-- 🔴 Número do escritório ainda não informado.
+- 🟢 Número do escritório informado: (68) 99233-9449 em `js/config.js`.

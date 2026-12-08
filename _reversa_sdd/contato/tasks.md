@@ -15,4 +15,4 @@
 - [x] TT-03, mensagem maior que 1.500 caracteres é cortada
 
 ## Lacunas Pendentes (🔴)
-- Número de WhatsApp do escritório.
+Nenhuma (número informado em 08/12/2026).
